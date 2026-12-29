@@ -9,7 +9,10 @@ export default async function groupRoutes(app) {
     const userId = req.user.sub
     const groups = await Group.find({
       $or: [{ owner: userId }, { members: userId }]
-    }).populate('owner', 'displayName email').lean()
+    })
+      .populate('owner', 'displayName email avatar')
+      .populate('members', 'displayName email avatar')
+      .lean()
     return groups
   })
 

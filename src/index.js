@@ -76,7 +76,19 @@ await app.register(helmet, {
 // vedi routes/auth.js.
 await app.register(rateLimit, {
   global: true,
-  max: cfg.get('security.rateLimit.global.max', 200),
+  // Utenti autenticati: limite per utente (token verificato) e più alto, perché ogni pagina
+  // fa diverse chiamate di fondo (badge, richieste, uscita in corso…) e più persone possono
+  // stare dietro lo stesso IP. Anonimi: per IP, limite stretto.
+  keyGenerator: (req) => {
+    const h = req.headers?.authorization
+    if (h?.startsWith('Bearer ')) {
+      try { const p = app.jwt.verify(h.slice(7)); if (p?.sub) return `u:${p.sub}` } catch { /* token non valido: per IP */ }
+    }
+    return req.ip
+  },
+  max: (req, key) => String(key).startsWith('u:')
+    ? cfg.get('security.rateLimit.global.maxAuthenticated', 600)
+    : cfg.get('security.rateLimit.global.max', 200),
   timeWindow: cfg.get('security.rateLimit.global.timeWindow', '1 minute')
 })
 
