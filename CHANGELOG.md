@@ -1,3 +1,10 @@
+## [1.47.1](https://github.com/ziobob94/fishlog-server/compare/server-v1.47.0...server-v1.47.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **groups,rate-limit:** popola i membri nella lista gruppi e limite per utente autenticato ([#50](https://github.com/ziobob94/fishlog-server/issues/50)) ([a929856](https://github.com/ziobob94/fishlog-server/commit/a929856cfd96e715e3dcb4e5cb333886a3ed2379))
+
 # [1.47.0](https://github.com/ziobob94/fishlog-server/compare/server-v1.46.1...server-v1.47.0) (2026-11-16)
 
 
