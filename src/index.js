@@ -36,6 +36,7 @@ import regulationRoutes  from './routes/regulations.js'
 import storyRoutes       from './routes/stories.js'
 import weatherRoutes     from './routes/weather.js'
 import meRoutes          from './routes/me.js'
+import placesRoutes      from './routes/places.js'
 import fipsasRoutes      from './routes/fipsas.js'
 import fipsasPublicRoutes from './routes/fipsasPublic.js'
 import sessionPublicRoutes from './routes/sessionPublic.js'
@@ -171,6 +172,7 @@ await app.register(regulationRoutes, { prefix: '/api/regulations' })
 await app.register(storyRoutes,      { prefix: '/api/stories' })
 await app.register(weatherRoutes, { prefix: '/api/weather' })
 await app.register(meRoutes, { prefix: '/api/me' })
+await app.register(placesRoutes, { prefix: '/api/places' })
 await app.register(fipsasRoutes, { prefix: '/api/fipsas' })
 await app.register(fipsasPublicRoutes, { prefix: '/api/public/fipsas' })
 await app.register(sessionPublicRoutes, { prefix: '/api/public/sessions' })
