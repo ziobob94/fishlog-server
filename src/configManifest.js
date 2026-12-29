@@ -39,6 +39,12 @@ export const CONFIG_MANIFEST = [
   { key: 'google.weatherAlertEmail', group: 'Google Weather', label: 'Email per gli avvisi di quota (vuoto = tutti gli admin)', type: 'string', secret: false },
   { key: 'google.weatherStopPct',      group: 'Google Weather', label: 'Blocco automatico al % della quota', type: 'number', secret: false },
 
+  // Ricerca negozi di pesca (scheda «Vicino a te» del Market, Google Places): limite per restare nel livello gratuito.
+  // Con l'interruttore spento non c'è limite. Un valore 0 disattiva quel singolo limite.
+  { key: 'places.searchLimitEnabled', group: 'Ricerca negozi (Google Places)', label: 'Limita le ricerche di negozi', type: 'boolean', secret: false },
+  { key: 'places.searchMonthlyLimit', group: 'Ricerca negozi (Google Places)', label: 'Massimo ricerche al mese (tutti gli utenti, default 1000; 0 = nessun limite)', type: 'number', secret: false },
+  { key: 'places.searchPerUserDaily', group: 'Ricerca negozi (Google Places)', label: 'Massimo ricerche al giorno per utente (default 10; 0 = nessun limite)', type: 'number', secret: false },
+
   // Catture a voce: interpretazione del testo con un modello AI. Le chiavi restano SOLO sul server (o in env).
   // Predefinito Gemini (piano gratuito di Google AI Studio, https://aistudio.google.com/apikey); alternativa Anthropic.
   { key: 'voice.provider',        group: 'Catture a voce (AI)', label: 'Fornitore: gemini o anthropic (vuoto = Gemini se c\'è la chiave, altrimenti Anthropic)', type: 'string', secret: false },
