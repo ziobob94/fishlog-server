@@ -1,3 +1,10 @@
+# [1.48.0](https://github.com/ziobob94/fishlog-server/compare/server-v1.47.1...server-v1.48.0) (2026-12-29)
+
+
+### Features
+
+* **places:** limite configurabile alle ricerche negozi (Google Places) ([#51](https://github.com/ziobob94/fishlog-server/issues/51)) ([ab8f695](https://github.com/ziobob94/fishlog-server/commit/ab8f695059a3078a64218c1f31437b43781154b5))
+
 ## [1.47.1](https://github.com/ziobob94/fishlog-server/compare/server-v1.47.0...server-v1.47.1) (2026-12-29)
 
 
